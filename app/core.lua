@@ -66,7 +66,7 @@ end
 local function showImportFrame()
     local frame = AceGUI:Create("Frame")
     frame:SetTitle("Scrap Import")
-    frame:SetStatusText(L["Insert list of IDs into the edit box"])
+    frame:SetStatusText(L["Insert list of IDs into the edit box and press Accept"])
     frame:SetLayout("Fill")
 
     local editbox = AceGUI:Create("MultiLineEditBox")
