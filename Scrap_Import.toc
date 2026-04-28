@@ -1,12 +1,12 @@
-## Interface: 110207
+## Interface: 120005
 ## Title: Scrap Import
-## Notes: Allows to add group of items into the junk list.
+## Notes-enUS: Allows to add group of items into the junk list.
 
 ## Author: Kagrayz
 ## X-License: GNU General Public License Version 3
-## X-Category: Inventory
+## Category-enUS: Inventory
 ## Dependencies: Scrap
-## Version: 0.1.13
+## Version: 0.1.14
 ## X-Embeds: Ace3
 
 app/embeds.xml
