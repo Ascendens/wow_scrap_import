@@ -31,33 +31,24 @@ local function importItem(id)
     return Scrap2Api:SetTag(id, Scrap2Enum.Merchant)
 end
 
---- Import item from ticker object
-local function importWithTicker(ticker, id)
-    if id == nil and ticker then
-        id = ticker.params.id
+local function importWithAsync(id)
+    local item = Item:CreateFromItemID(id)
+    if item:IsItemEmpty() then
+        return
     end
 
-    local _, _, _, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(id)
-    if sellPrice ~= nil then
-        if ticker then
-            -- Scrap_Import:Print("Item info fetched via ticker.")
-            ticker:Cancel()
+    item:ContinueOnItemLoad(function()
+        local _, _, _, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(id)
+        if sellPrice ~= nil then
+            importItem(id)
         end
-
-        return importItem(id)
-    end
-
-    if not ticker then
-        -- Scrap_Import:Print("Item is unknown. Getting info via ticker.")
-        ticker = C_Timer.NewTicker(0.3, importWithTicker, 5)
-        ticker.params = {id = id}
-    end
+    end)
 end
 
 --- Import items
 local function import(widget, event, ids)
     for id in ids:gmatch("%d+") do
-        importWithTicker(nil, tonumber(id))
+        importWithAsync(tonumber(id))
     end
     --- Clear
     widget:SetText("")
