@@ -1,5 +1,5 @@
 --[[
-Copyright 2020 Andrey Kotelnik aka Kagrayz
+Copyright 2020 Andrii Kotelnyk
 Scrap Import is distributed under the terms of the GNU General Public License (Version 3).
 As a special exception, the copyright holders of this addon do not give permission to
 redistribute and/or modify it.
@@ -17,17 +17,18 @@ This file is part of Scrap Import.
 
 Scrap_Import = LibStub("AceAddon-3.0"):NewAddon("Scrap_Import", "AceConsole-3.0")
 
-local Scrap = Scrap;
+local Scrap2Api = Scrap2
+local Scrap2Enum = Scrap2.Enum
 local AceGUI = LibStub("AceGUI-3.0")
 local L = LibStub("AceLocale-3.0"):GetLocale("Scrap_Import")
 
 --- Import item
 local function importItem(id)
-    if id == nil or Scrap:IsJunk(id) then
+    if id == nil or Scrap2Api:GetTag(id) == Scrap2Enum.Merchant then
         return false
     end
 
-    return Scrap:ToggleJunk(id)
+    return Scrap2Api:SetTag(id, Scrap2Enum.Merchant)
 end
 
 --- Import item from ticker object
@@ -36,7 +37,7 @@ local function importWithTicker(ticker, id)
         id = ticker.params.id
     end
 
-    local _, _, _, _, _, _, _, _, _, _, sellPrice = GetItemInfo(id);
+    local _, _, _, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(id)
     if sellPrice ~= nil then
         if ticker then
             -- Scrap_Import:Print("Item info fetched via ticker.")
